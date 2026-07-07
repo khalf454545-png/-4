@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشار مواصفات الحاسوب الذكي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@440;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>اختر مواصفات جهازك المثالي</h1>
+            <p>حدد طبيعة استخدامك وسنقوم بترشيح أفضل القطع المناسبة لاحتياجاتك فوراً.</p>
+        </header>
+
+        <section class="selection-section">
+            <label for="user-type" class="select-label">نوعية المستخدم:</label>
+            <div class="select-wrapper">
+                <select id="user-type">
+                    <option value="" disabled selected>-- اختر من القائمة --</option>
+                    <option value="general-student">طالب عام (تصفح ودراسة خفيفة)</option>
+                    <option value="university-student">طالب جامعي (بحوث وبرامج متعددة)</option>
+                    <option value="programmer">مبرمج / مطور برمجيات</option>
+                    <option value="gamer">لاعب إلكتروني (ألعاب متوسطة)</option>
+                    <option value="hardcore-gamer">صانع محتوى / ألعاب عالية الجودة (Ultra Graphics)</option>
+                </select>
+            </div>
+        </section>
+
+        <main id="specs-container" class="specs-container hidden">
+            <h2 class="result-title">المواصفات المقترحة لجهازك:</h2>
+            <div class="specs-grid">
+                </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+/* إعدادات الخطوط والألوان الأساسية */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: #0f172a; /* لون داكن مريح للعين */
+    color: #f8fafc;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 1100px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #38bdf8; /* لون أزرق سماوي جذاب */
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+/* تصميم قسم الاختيار */
+.selection-section {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.select-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #e2e8f0;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+select {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1rem;
+    background-color: #0f172a;
+    color: #fff;
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* تأثير السهم المخصص للـ Combobox */
+.select-wrapper::after {
+    content: "▼";
+    font-size: 0.8rem;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #38bdf8;
+    pointer-events: none;
+}
+
+/* تصميم شبكة القطع والمواصفات */
+.specs-container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+.result-title {
+    margin-bottom: 20px;
+    border-right: 4px solid #38bdf8;
+    padding-right: 10px;
+    font-size: 1.5rem;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* تصميم بطاقة القطعة الهاردوير */
+.spec-card {
+    background: #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #334155;
+}
+
+.spec-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #0f172a;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.component-type {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #38bdf8;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.component-name {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.component-desc {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* تأثير الأنيميشن عند ظهور النتائج */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+// قاعدة بيانات المواصفات بناءً على نوع المستخدم
+const specsData = {
+    "general-student": [
+        {
+            type: "المعالج (CPU)",
+            name: "Intel Core i3 / AMD Ryzen 3",
+            desc: "ممتاز للتصفح، استخدام حزمة أوفيس (Word, Excel)، ومشاهدة المحاضرات بدون أي بطء.",
+            img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500"
+        },
+        {
+            type: "كرت الشاشة (GPU)",
+            name: "Intel UHD Graphics / Integrated AMD Radeon",
+            desc: "كرت شاشة مدمج، موفر للطاقة وكافٍ جداً لتشغيل الفيديو عالي الدقة والألعاب الخفيفة.",
+            img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500"
+        }
+    ],
+    "university-student": [
+        {
+            type: "المعالج (CPU)",
+            name: "Intel Core i5 / AMD Ryzen 5",
+            desc: "معالج قوي يضمن لك تعدد مهام سلس وفتح الكثير من التبويبات والبرامج الجامعية معاً.",
+            img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500"
+        },
+        {
+            type: "كرت الشاشة (GPU)",
+            name: "Intel Iris Xe / NVIDIA MX550",
+            desc: "يعطيك أداءً إضافياً لبعض برامج التصميم الخفيفة ومونتاج الفيديوهات البسيطة للمشاريع الجامعية.",
+            img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500"
+        }
+    ],
+    "programmer": [
+        {
+            type: "المعالج (CPU)",
+            name: "Intel Core i7 / AMD Ryzen 7 (أحدث جيل)",
+            desc: "قوة معالجة خارقة وسرعة عالية في عمل الـ Compiling للأكواد وتشغيل الـ Containers والبيئات الافتراضية (Docker/Emulators).",
+            img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500"
+        },
+        {
+            type: "كرت الشاشة (GPU)",
+            name: "NVIDIA GTX 1650 / Integrated High-End",
+            desc: "إذا كنت مطور ويب أو تطبيقات فستكفيك البطاقة المدمجة، أما إذا كنت تطور ألعاباً ستحتاج هذه البطاقة بشكل أساسي.",
+            img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500"
+        }
+    ],
+    "gamer": [
+        {
+            type: "المعالج (CPU)",
+            name: "AMD Ryzen 5 5600X / Intel Core i5-12400F",
+            desc: "المعادلة المثالية للألعاب. يقدم أداءً جباراً في الألعاب ولا يسبب أي اختناق لكرت الشاشة.",
+            img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500"
+        },
+        {
+            type: "كرت الشاشة (GPU)",
+            name: "NVIDIA RTX 4060 / AMD RX 7600",
+            desc: "لتشغيل أحدث الألعاب بدقة 1080p بمعدل إطارات مرتفع (FPS) مع دعم تقنيات التتبع الشعاعي والـ DLSS.",
+            img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500"
+        }
+    ],
+    "hardcore-gamer": [
+        {
+            type: "المعالج (CPU)",
+            name: "AMD Ryzen 7 7800X3D / Intel Core i9-14900K",
+            desc: "ملك معالجات الألعاب وصناع المحتوى. أداء جبار في الرندر البصري، البث المباشر (Streaming)، والتعامل مع أثقل البرامج.",
+            img: "https://images.unsplash.com/photo-1591405351990-4726e331f141?w=500"
+        },
+        {
+            type: "كرت الشاشة (GPU)",
+            name: "NVIDIA RTX 4080 Super / RTX 4090",
+            desc: "وحش الرسوميات. لتشغيل الألعاب الثقيلة بدقة 4K وجماليات تفوق الوصف وسرعة رندر خارقة للمقاطع ثلاثية الأبعاد.",
+            img: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500"
+        }
+    ]
+};
+
+// ربط العناصر من الـ HTML
+const userTypeSelect = document.getElementById('user-type');
+const specsContainer = document.getElementById('specs-container');
+const specsGrid = document.querySelector('.specs-grid');
+
+// الاستماع لحدث تغيير الاختيار في الـ Combobox
+userTypeSelect.addEventListener('change', function() {
+    const selectedValue = this.value;
+    
+    // تفريغ محتوى البطاقات القديم
+    specsGrid.innerHTML = '';
+    
+    if (specsData[selectedValue]) {
+        // إظهار القسم المخصص للعرض
+        specsContainer.classList.remove('hidden');
+        
+        // بناء البطاقات الجديدة بناءً على البيانات المتوفرة
+        specsData[selectedValue].forEach(component => {
+            const card = document.createElement('div');
+            card.className = 'spec-card';
+            
+            card.innerHTML = `
+                <img src="${component.img}" alt="${component.name}" class="card-image">
+                <div class="card-content">
+                    <div class="component-type">${component.type}</div>
+                    <h3 class="component-name">${component.name}</h3>
+                    <p class="component-desc">${component.desc}</p>
+                </div>
+            `;
+            
+            specsGrid.appendChild(card);
+        });
+    } else {
+        // إخفاء القسم إذا لم يتم اختيار شيء صحيح
+        specsContainer.classList.add('hidden');
+    }
+});
